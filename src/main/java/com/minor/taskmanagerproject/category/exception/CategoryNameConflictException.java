@@ -1,4 +1,4 @@
-package com.minor.taskmanagerproject.category;
+package com.minor.taskmanagerproject.category.exception;
 
 public class CategoryNameConflictException extends RuntimeException {
     public CategoryNameConflictException(String name) {

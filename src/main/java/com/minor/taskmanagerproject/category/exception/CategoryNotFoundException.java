@@ -1,4 +1,4 @@
-package com.minor.taskmanagerproject.category;
+package com.minor.taskmanagerproject.category.exception;
 
 import java.util.UUID;
 

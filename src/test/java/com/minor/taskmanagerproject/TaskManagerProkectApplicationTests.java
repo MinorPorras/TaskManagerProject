@@ -1,4 +1,4 @@
-package com.minor.taskmanagerprokect;
+package com.minor.taskmanagerproject;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

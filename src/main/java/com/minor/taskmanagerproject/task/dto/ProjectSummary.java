@@ -1,4 +1,4 @@
-package com.minor.taskmanagerproject.project.dto;
+package com.minor.taskmanagerproject.task.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 

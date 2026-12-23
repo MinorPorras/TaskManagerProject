@@ -1,2 +1,15 @@
 services:
-  $END$
+  postgres:
+    image: postgres:17-alpine
+    container_name: taskManager_db
+    environment:
+      POSTGRES_DB: task_manager
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin200304
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

@@ -1,4 +1,4 @@
-package com.minor.taskmanagerprokect;
+package com.minor.taskmanagerproject;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

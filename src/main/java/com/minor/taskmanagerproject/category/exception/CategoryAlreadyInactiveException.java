@@ -1,4 +1,4 @@
-package com.minor.taskmanagerproject.category;
+package com.minor.taskmanagerproject.category.exception;
 
 public class CategoryAlreadyInactiveException extends RuntimeException {
     public CategoryAlreadyInactiveException() {
