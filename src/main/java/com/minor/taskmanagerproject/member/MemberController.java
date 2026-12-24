@@ -297,14 +297,15 @@ public class MemberController {
             )
     )
     @PatchMapping("/{id}/restore")
-    public ResponseEntity<Void> restore(
+    public ResponseEntity<MemberResponse> restore(
             @Parameter(
                     description = "The ID of the member to restore",
                     required = true,
                     example = "123e4567-e89b-12d3-a456-426614174000"
             )
             @PathVariable UUID id){
-        memberService.restore(id);
-        return ResponseEntity.noContent().build();
+        Member restoredMember = memberService.restore(id);
+        MemberResponse response = memberMapper.toResponse(restoredMember);
+        return ResponseEntity.ok(response);
     }
 }

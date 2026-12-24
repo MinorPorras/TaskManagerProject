@@ -289,8 +289,9 @@ public class CategoryController {
             )
     )
     @PatchMapping("/{id}/restore")
-    public ResponseEntity<Void> restoreCategory(@PathVariable("id") UUID id) {
-        categoryService.restore(id);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<CategoryResponse> restoreCategory(@PathVariable("id") UUID id) {
+        Category restoredCategory = categoryService.restore(id);
+        CategoryResponse response = categoryMapper.toResponse(restoredCategory);
+        return ResponseEntity.ok(response);
     }
 }

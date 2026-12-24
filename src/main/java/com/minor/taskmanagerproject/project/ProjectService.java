@@ -82,7 +82,7 @@ public class ProjectService {
     }
 
     @Transactional
-    public void restore(UUID id){
+    public Project restore(UUID id){
         Project project = getById(id);
         if (project.isActive()){
             throw new ProjectAlreadyActiveException(id, project.getName());
@@ -92,6 +92,7 @@ public class ProjectService {
             throw new ProjectNameConflictException(project.getName());
         }
         project.setActive(true);
+        return project;
     }
 
 }

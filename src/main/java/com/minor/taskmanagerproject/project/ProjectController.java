@@ -256,15 +256,16 @@ public class ProjectController {
             content = @Content(schema = @Schema(implementation = ErrorResponse.class))
     )
     @PatchMapping("/trash/{id}/restore")
-    public ResponseEntity<Void> restore(
+    public ResponseEntity<ProjectResponse> restore(
             @Parameter(
                     description = "ID of the project to restore",
                     required = true,
                     example = "00000000-0000-0000-0000-000000000000"
             )
             @PathVariable UUID id){
-        projectService.restore(id);
-        return ResponseEntity.noContent().build();
+        Project restoredProject = projectService.restore(id);
+        ProjectResponse response = projectMapper.toResponse(restoredProject);
+        return ResponseEntity.ok(response);
     }
 
 }

@@ -42,7 +42,7 @@ public class CategoryService {
     }
 
     @Transactional
-    public void restore(UUID id){
+    public Category restore(UUID id){
         Category category = getById(id);
         if(category.isActive()){
             throw new CategoryAlreadyActiveException();
@@ -52,6 +52,7 @@ public class CategoryService {
             throw new CategoryNameConflictException(category.getName());
         }
         category.setActive(true);
+        return category;
     }
 
     @Transactional(readOnly = true)

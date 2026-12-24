@@ -69,9 +69,10 @@ public class MemberService {
     }
 
     @Transactional
-    public void restore(UUID id){
+    public Member restore(UUID id){
         var entity = getById(id);
         if (entity.isActive()) throw new MemberAlreadyActiveException();
         entity.setActive(true);
+        return entity;
     }
 }
