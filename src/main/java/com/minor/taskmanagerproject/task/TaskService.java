@@ -8,6 +8,7 @@ import com.minor.taskmanagerproject.member.MemberRepository;
 import com.minor.taskmanagerproject.member.exception.MemberNotFoundException;
 import com.minor.taskmanagerproject.project.Project;
 import com.minor.taskmanagerproject.project.ProjectRepository;
+import com.minor.taskmanagerproject.project.dto.TaskSummaryResponse;
 import com.minor.taskmanagerproject.project.exception.ProjectNotFoundException;
 import com.minor.taskmanagerproject.task.dto.TaskFilter;
 import com.minor.taskmanagerproject.task.dto.TaskRequest;
@@ -83,10 +84,13 @@ public class TaskService {
     }
 
     @Transactional
-    public Task updateStatus(UUID id, TaskStatus status) {
-        Task task = repository.findByIdAndActiveTrue(id).orElseThrow(() -> new TaskNotFoundException(id));
-        task.setStatus(status);
-        return task;
+    public List<Task> updateStatus(List<UUID> ids, TaskStatus status) {
+        List<Task> tasks = repository.findAllById(ids);
+        if (tasks.size() != ids.size()) {
+            throw new TaskNotFoundException();
+        }
+        tasks.forEach(task -> task.setStatus(status));
+        return tasks;
     }
 
     @Transactional
@@ -140,7 +144,6 @@ public class TaskService {
 
     // --------------------------------------------------------------------------------
 
-
     @Transactional(readOnly = true)
     public List<Task> getTop5ActiveOrderedByCreatedAtDesc() {
         return repository.findTop5ByActiveTrueOrderByCreatedAtDesc();
@@ -191,8 +194,14 @@ public class TaskService {
                 pageable);
     }
 
+    @Transactional(readOnly = true)
+    public List<TaskSummaryResponse> getTaskSummariesByProject(UUID id){
+        return  repository.findActiveSummariesByProjectId(id);
+    }
+
     // -------------------------------- Helper methods
     // -------------------------------------
+    
     private Project resolveProject(UUID id) {
         Project project = projectRepository.findById(id)
                 .orElseThrow(() -> new ProjectNotFoundException(id));

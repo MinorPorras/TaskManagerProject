@@ -1,10 +1,13 @@
 package com.minor.taskmanagerproject.project;
 
 import com.minor.taskmanagerproject.common.persistence.AuditableEntity;
+import com.minor.taskmanagerproject.task.Task;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -25,6 +28,9 @@ public class Project extends AuditableEntity {
 
     @Column(nullable = false)
     private boolean active = true;
+
+    @OneToMany(mappedBy = "project")
+    private List<Task> tasks = new ArrayList<>();
 
     public Project(String name, String description) {
         this.name = name;

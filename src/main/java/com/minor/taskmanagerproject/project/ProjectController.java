@@ -1,6 +1,7 @@
 package com.minor.taskmanagerproject.project;
 
 import com.minor.taskmanagerproject.common.exception.ErrorResponse;
+import com.minor.taskmanagerproject.project.dto.ProjectDetailsResponse;
 import com.minor.taskmanagerproject.project.dto.ProjectRequest;
 import com.minor.taskmanagerproject.project.dto.ProjectResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -48,7 +49,7 @@ public class ProjectController {
             content = @Content
     )
     @GetMapping("/{id}")
-    public ResponseEntity<ProjectResponse> getProjectDetails(
+    public ResponseEntity<ProjectResponse> getProjectById(
             @Parameter(
                     description = "Unique identifier of the project",
                     required = true,
@@ -56,6 +57,28 @@ public class ProjectController {
             )
             @PathVariable UUID id){
         return ResponseEntity.ok(projectMapper.toResponse(projectService.getById(id)));
+    }
+
+    @Operation(
+        operationId = "getProjectCompleteDetails",
+        summary = "Get project complete details",
+        description = "Get the complete project information, including a summary list of all its tasks and their respective states"
+    )
+    @ApiResponse(
+        responseCode = "200",
+        description = "Complete project details retrieved successfully",
+        content = @Content(schema = @Schema(implementation = ProjectDetailsResponse.class))
+    )
+   @ApiResponse(
+            responseCode = "404",
+            description = "Project not found",
+            content = @Content
+    )
+    @GetMapping("/{id}/details")
+    public ResponseEntity<ProjectDetailsResponse> getProjectCompleteDetails(
+        @PathVariable UUID id
+    ){
+        return ResponseEntity.ok(projectService.getProjectDetails(id));
     }
 
     @Operation(

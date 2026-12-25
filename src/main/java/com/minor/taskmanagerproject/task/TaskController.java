@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.minor.taskmanagerproject.task.dto.TaskFilter;
 import com.minor.taskmanagerproject.task.dto.TaskRequest;
 import com.minor.taskmanagerproject.task.dto.TaskResponse;
+import com.minor.taskmanagerproject.task.dto.TaskStatusBatchUpdateRequest;
+import com.minor.taskmanagerproject.task.dto.TaskStatusBatchUpdateResponse;
 import com.minor.taskmanagerproject.task.dto.TaskStatusRequest;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -60,10 +62,10 @@ public class TaskController {
         return ResponseEntity.ok(response);
     }
 
-    @PatchMapping("/{id}/status")
-    public ResponseEntity<TaskResponse> updateStatus(@PathVariable UUID id, @Valid @RequestBody TaskStatusRequest status) {
-        Task updatedTask = taskService.updateStatus(id, status.status());
-        TaskResponse response = taskMapper.toResponse(updatedTask);
+    @PatchMapping("/status")
+    public ResponseEntity<TaskStatusBatchUpdateResponse> updateStatus(@Valid @RequestBody TaskStatusBatchUpdateRequest dto) {
+        var updatedTasks = taskService.updateStatus(dto.ids(), dto.status());
+        var response = taskMapper.toStatusResponseList(updatedTasks);
         return ResponseEntity.ok(response);
     }
 
